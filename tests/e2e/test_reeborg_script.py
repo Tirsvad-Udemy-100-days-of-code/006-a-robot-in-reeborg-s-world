@@ -13,7 +13,8 @@ from support import WORLDS_DIR, free_starts
 
 SCRIPT_PATH = Path(reeborg_maze.__file__).parent / "presentation" / "reeborg_script.py"
 SCRIPT = SCRIPT_PATH.read_text(encoding="utf-8")
-CODE = compile(SCRIPT, "reeborg_script.py", "exec")
+# the real path, so that coverage counts these runs for the script and finds its source
+CODE = compile(SCRIPT, str(SCRIPT_PATH), "exec")
 
 
 def run_script(robot: SimulatedRobot) -> None:
